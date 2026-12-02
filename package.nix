@@ -296,13 +296,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
   # 与 tag dsh-v0.2.1-rc.3 对齐（上游处于 developer preview，只发 alpha/rc）。
-  version = "0.2.2-rc.4";
+  version = "0.2.2-rc.5";
 
   src = fetchFromGitHub {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
-    rev = "3f321d32bfe382212a8ed8785c1d47a5a300aa23";
-    hash = "sha256-milWV/D6usfjicaZkOHrF904nLttAiHfMse5i1HP6/o=";
+    rev = "9c2670d3bce5275e0d1610272958121af87787bb";
+    hash = "sha256-ZfFJfeLcPNOV8UPezxJOvDiwxyFAf5QUuZ7LywSiseY=";
   };
 
   # Only the platform shipped by this recipe belongs in the fixed-output cache.

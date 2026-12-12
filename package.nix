@@ -95,11 +95,11 @@ let
   # scripts/primary-runtime/lock.json 的 nodeVersion / targets."linux-x64".nodeSha256。
   nodejsOfficial = stdenv.mkDerivation (finalNode: {
     pname = "nodejs-official";
-    version = "24.21.0";
+    version = "24.22.3";
 
     src = fetchurl {
       url = "https://nodejs.org/dist/v${finalNode.version}/node-v${finalNode.version}-linux-x64.tar.gz";
-      hash = "sha256-bh24fvWLiBnl1UAu/xU2SRsY7djre+5e94l4duiNxf8=";
+      hash = "sha256-Bh7D4wYhFXBbVrUfqcwzCrUNNLaWk4fU5LGlDGgJrMI=";
     };
 
     # tarball 里的 node 是给通用 Linux 编的（/lib64/ld-linux-x86-64.so.2），
@@ -296,13 +296,13 @@ in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
   # 与 tag dsh-v0.2.1-rc.3 对齐（上游处于 developer preview，只发 alpha/rc）。
-  version = "0.2.2-rc.5";
+  version = "0.3.0-rc.1";
 
   src = fetchFromGitHub {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
-    rev = "9c2670d3bce5275e0d1610272958121af87787bb";
-    hash = "sha256-ZfFJfeLcPNOV8UPezxJOvDiwxyFAf5QUuZ7LywSiseY=";
+    rev = "bb6cdc38265d7e445b9ae6e18ff025cc918a9b87";
+    hash = "sha256-rnnupkXtDKgaWjxjSCIcZH3srQoZPDemGl275oM/Z3w=";
   };
 
   # Only the platform shipped by this recipe belongs in the fixed-output cache.
@@ -313,7 +313,7 @@ stdenv.mkDerivation (finalAttrs: {
       inherit (finalAttrs) pname version src;
       pnpm = pnpm_11;
       fetcherVersion = 4;
-      hash = "sha256-ZsW8WwNdkSylKwLW62Ad4mw8RpgxW2KE181uUDPGQtU=";
+      hash = "sha256-akRNMe58ARG8c2+BqNDRXZ+e9r8rzbH+VfVdUswX7qA=";
       prePnpmInstall = ''
         export npm_config_platform=linux pnpm_config_platform=linux
         export npm_config_arch=x64 pnpm_config_arch=x64
